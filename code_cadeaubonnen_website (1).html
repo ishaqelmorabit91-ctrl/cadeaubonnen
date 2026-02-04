@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Mijn Cadeaubonnen</title>
+  <style>
+    body { font-family: Arial; background:#f0f2f5; margin:0; padding:20px; }
+    .box { background:white; padding:20px; border-radius:10px; max-width:400px; margin:auto; }
+    input, button { width:100%; padding:10px; margin-top:10px; }
+    button { background:#2563eb; color:white; border:none; border-radius:8px; }
+    .hidden { display:none; }
+    .voucher { border:1px solid #ddd; padding:10px; border-radius:8px; margin-top:10px; text-align:center; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap:10px; }
+.voucher img { width:80px; height:80px; object-fit:contain; }
+  </style>
+</head>
+<body>
+
+<div class="box" id="login">
+  <h2>🔐 Login</h2>
+  <input id="code" placeholder="Code invoeren">
+  <button onclick="login()">Verder</button>
+</div>
+
+<div class="box hidden" id="site">
+  <h2>🎁 Cadeaubonnen</h2>
+<p>⭐ Punten: <span id="punten">100</span></p>
+
+<div class="grid">
+  <div class="voucher"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/McDonald%27s_logo.svg"><p>20% korting McDonald's</p><button onclick="halen(20)">Halen (20)</button></div>
+  <div class="voucher"><img src="https://upload.wikimedia.org/wikipedia/commons/0/02/MediaMarkt_logo.svg"><p>20% korting MediaMarkt</p><button onclick="halen(20)">Halen (20)</button></div>
+  <div class="voucher"><img src="https://upload.wikimedia.org/wikipedia/commons/3/34/KFC_logo.svg"><p>20% korting KFC</p><button onclick="halen(20)">Halen (20)</button></div>
+  <div class="voucher"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Burger_King_logo_%282020%29.svg"><p>20% korting Burger King</p><button onclick="halen(20)">Halen (20)</button></div>
+  <div class="voucher"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Starbucks_Coffee_Logo.svg"><p>20% korting Starbucks</p><button onclick="halen(20)">Halen (20)</button></div>
+  <div class="voucher"><img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Domino%27s_pizza_logo.svg"><p>20% korting Domino's</p><button onclick="halen(20)">Halen (20)</button></div>
+  <div class="voucher"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Subway_2016_logo.svg"><p>20% korting Subway</p><button onclick="halen(20)">Halen (20)</button></div>
+  <div class="voucher"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/H%26M_logo.svg"><p>20% korting H&M</p><button onclick="halen(20)">Halen (20)</button></div>
+  <div class="voucher"><img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Nike_logo.svg"><p>20% korting Nike</p><button onclick="halen(20)">Halen (20)</button></div>
+</div>
+
+</div>
+
+<script>
+  let juisteCode = "1234";
+
+  function login() {
+    if (document.getElementById('code').value === juisteCode) {
+      document.getElementById('login').classList.add('hidden');
+      document.getElementById('site').classList.remove('hidden');
+    } else {
+      alert('Foute code');
+    }
+  }
+
+  function updatePunten() {
+    document.getElementById('punten').innerText = document.getElementById('nieuwPunten').value;
+  }
+  function halen(kost) {
+    let punten = parseInt(document.getElementById('punten').innerText);
+    if (punten >= kost) {
+      document.getElementById('punten').innerText = punten - kost;
+      alert('Cadeaubon gehaald! 🎉');
+    } else {
+      alert('Niet genoeg punten 😢');
+    }
+  }
+
+</script>
+
+</body>
+</html>
